@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Active glowing coffee bean icon">
+  <defs>
+    <!-- Layered outer glow filters -->
+    <filter id="active-glow-wide" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="24" />
+    </filter>
+    <filter id="active-glow-mid" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+    <filter id="active-glow-tight" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.5" />
+    </filter>
+
+    <!-- Outer glow color gradient -->
+    <linearGradient id="active-glow-grad" gradientUnits="userSpaceOnUse" x1="-68" y1="-22" x2="68" y2="22">
+      <stop offset="0%" stop-color="#ffe75c" />
+      <stop offset="50%" stop-color="#ffb800" />
+      <stop offset="100%" stop-color="#ff8d00" />
+    </linearGradient>
+
+    <!-- Bean silhouette clip -->
+    <clipPath id="active-bean-clip">
+      <ellipse cx="0" cy="0" rx="69" ry="96" />
+    </clipPath>
+
+    <!-- Top-left highlight crescent mask -->
+    <mask id="active-highlight-mask" maskUnits="userSpaceOnUse" x="-100" y="-120" width="200" height="240">
+      <ellipse cx="0" cy="0" rx="69" ry="96" fill="#ffffff" />
+      <ellipse cx="7.5" cy="5" rx="69" ry="96" fill="#000000" />
+    </mask>
+
+    <!-- Bottom-right shadow crescent mask -->
+    <mask id="active-shadow-mask" maskUnits="userSpaceOnUse" x="-100" y="-120" width="200" height="240">
+      <ellipse cx="0" cy="0" rx="69" ry="96" fill="#ffffff" />
+      <ellipse cx="-13.5" cy="-11" rx="69.5" ry="99" fill="#000000" />
+    </mask>
+
+    <!-- Main luminous golden-amber body gradient -->
+    <linearGradient id="active-body-grad" gradientUnits="userSpaceOnUse" x1="-68" y1="-18" x2="68" y2="18">
+      <stop offset="0%" stop-color="#ffd53d" />
+      <stop offset="48%" stop-color="#ffb018" />
+      <stop offset="100%" stop-color="#ff8c0a" />
+    </linearGradient>
+
+    <!-- Top-left glowing highlight crescent gradient -->
+    <linearGradient id="active-highlight-grad" gradientUnits="userSpaceOnUse" x1="-45" y1="-90" x2="-45" y2="90">
+      <stop offset="0%" stop-color="#fffbab" />
+      <stop offset="38%" stop-color="#ffea5e" />
+      <stop offset="100%" stop-color="#ffca28" />
+    </linearGradient>
+
+    <!-- Bottom-right rich orange shadow crescent gradient -->
+    <linearGradient id="active-shadow-grad" gradientUnits="userSpaceOnUse" x1="60" y1="-70" x2="8" y2="96">
+      <stop offset="0%" stop-color="#f27a07" />
+      <stop offset="55%" stop-color="#e36403" />
+      <stop offset="100%" stop-color="#c94b00" />
+    </linearGradient>
+
+    <!-- Left bevel warm amber shading along groove -->
+    <linearGradient id="active-left-lip-grad" gradientUnits="userSpaceOnUse" x1="0" y1="-96" x2="0" y2="96">
+      <stop offset="0%" stop-color="#f59812" />
+      <stop offset="55%" stop-color="#ea820a" />
+      <stop offset="100%" stop-color="#d86704" />
+    </linearGradient>
+
+    <!-- Right glowing bevel lip along groove -->
+    <linearGradient id="active-right-lip-grad" gradientUnits="userSpaceOnUse" x1="0" y1="-96" x2="0" y2="96">
+      <stop offset="0%" stop-color="#fff485" />
+      <stop offset="45%" stop-color="#ffe04f" />
+      <stop offset="100%" stop-color="#ffc124" />
+    </linearGradient>
+
+    <!-- Inner groove warm lit right wall -->
+    <linearGradient id="active-groove-wall-grad" gradientUnits="userSpaceOnUse" x1="0" y1="-96" x2="0" y2="96">
+      <stop offset="0%" stop-color="#a64409" />
+      <stop offset="50%" stop-color="#8c3506" />
+      <stop offset="100%" stop-color="#762b04" />
+    </linearGradient>
+
+    <!-- Inner groove deep roasted amber core -->
+    <linearGradient id="active-groove-core-grad" gradientUnits="userSpaceOnUse" x1="0" y1="-96" x2="0" y2="96">
+      <stop offset="0%" stop-color="#6b2603" />
+      <stop offset="50%" stop-color="#581d02" />
+      <stop offset="100%" stop-color="#481601" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(160 160) rotate(37.5)">
+    <!-- Soft layered golden-amber aura behind the bean -->
+    <ellipse cx="0" cy="0" rx="69" ry="96" fill="url(#active-glow-grad)" opacity="0.52" filter="url(#active-glow-wide)" />
+    <ellipse cx="0" cy="0" rx="69" ry="96" fill="url(#active-glow-grad)" opacity="0.62" filter="url(#active-glow-mid)" />
+    <ellipse cx="0" cy="0" rx="69" ry="96" fill="url(#active-glow-grad)" opacity="0.55" filter="url(#active-glow-tight)" />
+
+    <g clip-path="url(#active-bean-clip)">
+      <!-- Base bean fill -->
+      <ellipse cx="0" cy="0" rx="69" ry="96" fill="url(#active-body-grad)" />
+
+      <!-- Top-left glowing rim highlight crescent -->
+      <ellipse cx="0" cy="0" rx="69" ry="96" fill="url(#active-highlight-grad)" mask="url(#active-highlight-mask)" />
+
+      <!-- Bottom-right shadow crescent -->
+      <ellipse cx="0" cy="0" rx="69" ry="96" fill="url(#active-shadow-grad)" mask="url(#active-shadow-mask)" />
+
+      <!-- Left lobe subtle bevel dipping into groove -->
+      <path d="M 0 -102 C 11 -64, 13 -37, 0 0 S -11 64, 0 102"
+            transform="translate(-3.4, 0)"
+            fill="none"
+            stroke="url(#active-left-lip-grad)"
+            stroke-width="13.5"
+            stroke-linecap="butt" />
+
+      <!-- Right lobe bright glowing bevel lip rising out of groove -->
+      <path d="M 0 -102 C 11 -64, 13 -37, 0 0 S -11 64, 0 102"
+            transform="translate(3.8, 0)"
+            fill="none"
+            stroke="url(#active-right-lip-grad)"
+            stroke-width="14.5"
+            stroke-linecap="butt" />
+
+      <!-- Center groove lit right inner wall -->
+      <path d="M 0 -102 C 11 -64, 13 -37, 0 0 S -11 64, 0 102"
+            fill="none"
+            stroke="url(#active-groove-wall-grad)"
+            stroke-width="13.5"
+            stroke-linecap="butt" />
+
+      <!-- Center groove deep shadow core -->
+      <path d="M 0 -102 C 11 -64, 13 -37, 0 0 S -11 64, 0 102"
+            transform="translate(-1.5, 0)"
+            fill="none"
+            stroke="url(#active-groove-core-grad)"
+            stroke-width="9.6"
+            stroke-linecap="butt" />
+    </g>
+  </g>
+</svg>

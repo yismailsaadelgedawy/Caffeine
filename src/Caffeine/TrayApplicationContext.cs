@@ -30,8 +30,8 @@ internal sealed class TrayApplicationContext : ApplicationContext
         _startupRegistration = new StartupRegistration();
         _config = _configStore.Load();
         _controller = new ActivityController(new WindowsExecutionState());
-        _activeIcon = TrayIcons.CreateActiveIcon();
-        _inactiveIcon = TrayIcons.CreateInactiveIcon();
+        _activeIcon = TrayIcons.LoadActiveIcon();
+        _inactiveIcon = TrayIcons.LoadInactiveIcon();
 
         _statusItem = new ToolStripMenuItem { Enabled = false };
         _configureItem = new ToolStripMenuItem("Configure target executable...");

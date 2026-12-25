@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Inactive coffee bean icon">
+  <defs>
+    <!-- Bean silhouette clip -->
+    <clipPath id="inactive-bean-clip">
+      <ellipse cx="0" cy="0" rx="69" ry="96" />
+    </clipPath>
+
+    <!-- Top-left highlight crescent mask -->
+    <mask id="inactive-highlight-mask" maskUnits="userSpaceOnUse" x="-100" y="-120" width="200" height="240">
+      <ellipse cx="0" cy="0" rx="69" ry="96" fill="#ffffff" />
+      <ellipse cx="7.5" cy="5" rx="69" ry="96" fill="#000000" />
+    </mask>
+
+    <!-- Bottom-right shadow crescent mask -->
+    <mask id="inactive-shadow-mask" maskUnits="userSpaceOnUse" x="-100" y="-120" width="200" height="240">
+      <ellipse cx="0" cy="0" rx="69" ry="96" fill="#ffffff" />
+      <ellipse cx="-13.5" cy="-11" rx="69.5" ry="99" fill="#000000" />
+    </mask>
+
+    <!-- Main roasted brown body gradient (top-left lit to bottom-right shadow in screen space) -->
+    <linearGradient id="inactive-body-grad" gradientUnits="userSpaceOnUse" x1="-68" y1="-18" x2="68" y2="18">
+      <stop offset="0%" stop-color="#b5693d" />
+      <stop offset="48%" stop-color="#964e27" />
+      <stop offset="100%" stop-color="#7c3c1a" />
+    </linearGradient>
+
+    <!-- Top-left highlight crescent gradient -->
+    <linearGradient id="inactive-highlight-grad" gradientUnits="userSpaceOnUse" x1="-45" y1="-90" x2="-45" y2="90">
+      <stop offset="0%" stop-color="#d89668" />
+      <stop offset="38%" stop-color="#d28b5c" />
+      <stop offset="100%" stop-color="#a86239" />
+    </linearGradient>
+
+    <!-- Bottom-right shadow crescent gradient -->
+    <linearGradient id="inactive-shadow-grad" gradientUnits="userSpaceOnUse" x1="60" y1="-70" x2="8" y2="96">
+      <stop offset="0%" stop-color="#5d2d15" />
+      <stop offset="55%" stop-color="#4e2410" />
+      <stop offset="100%" stop-color="#3c1909" />
+    </linearGradient>
+
+    <!-- Left bevel shading along groove -->
+    <linearGradient id="inactive-left-lip-grad" gradientUnits="userSpaceOnUse" x1="0" y1="-96" x2="0" y2="96">
+      <stop offset="0%" stop-color="#7a3b1b" />
+      <stop offset="55%" stop-color="#693115" />
+      <stop offset="100%" stop-color="#55250e" />
+    </linearGradient>
+
+    <!-- Right lit bevel lip along groove -->
+    <linearGradient id="inactive-right-lip-grad" gradientUnits="userSpaceOnUse" x1="0" y1="-96" x2="0" y2="96">
+      <stop offset="0%" stop-color="#c3784c" />
+      <stop offset="45%" stop-color="#b86c40" />
+      <stop offset="100%" stop-color="#964e27" />
+    </linearGradient>
+
+    <!-- Inner groove lit wall -->
+    <linearGradient id="inactive-groove-wall-grad" gradientUnits="userSpaceOnUse" x1="0" y1="-96" x2="0" y2="96">
+      <stop offset="0%" stop-color="#461e0b" />
+      <stop offset="50%" stop-color="#381607" />
+      <stop offset="100%" stop-color="#2c1004" />
+    </linearGradient>
+
+    <!-- Inner groove deep shadow core -->
+    <linearGradient id="inactive-groove-core-grad" gradientUnits="userSpaceOnUse" x1="0" y1="-96" x2="0" y2="96">
+      <stop offset="0%" stop-color="#240c03" />
+      <stop offset="50%" stop-color="#1b0802" />
+      <stop offset="100%" stop-color="#140501" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(160 160) rotate(37.5)">
+    <g clip-path="url(#inactive-bean-clip)">
+      <!-- Base bean fill -->
+      <ellipse cx="0" cy="0" rx="69" ry="96" fill="url(#inactive-body-grad)" />
+
+      <!-- Top-left rim highlight crescent -->
+      <ellipse cx="0" cy="0" rx="69" ry="96" fill="url(#inactive-highlight-grad)" mask="url(#inactive-highlight-mask)" />
+
+      <!-- Bottom-right shadow crescent -->
+      <ellipse cx="0" cy="0" rx="69" ry="96" fill="url(#inactive-shadow-grad)" mask="url(#inactive-shadow-mask)" />
+
+      <!-- Left lobe subtle bevel dipping into groove -->
+      <path d="M 0 -102 C 11 -64, 13 -37, 0 0 S -11 64, 0 102"
+            transform="translate(-3.4, 0)"
+            fill="none"
+            stroke="url(#inactive-left-lip-grad)"
+            stroke-width="13.5"
+            stroke-linecap="butt" />
+
+      <!-- Right lobe lit bevel lip rising out of groove -->
+      <path d="M 0 -102 C 11 -64, 13 -37, 0 0 S -11 64, 0 102"
+            transform="translate(3.8, 0)"
+            fill="none"
+            stroke="url(#inactive-right-lip-grad)"
+            stroke-width="14.5"
+            stroke-linecap="butt" />
+
+      <!-- Center groove lit right inner wall -->
+      <path d="M 0 -102 C 11 -64, 13 -37, 0 0 S -11 64, 0 102"
+            fill="none"
+            stroke="url(#inactive-groove-wall-grad)"
+            stroke-width="13.5"
+            stroke-linecap="butt" />
+
+      <!-- Center groove deep shadow core -->
+      <path d="M 0 -102 C 11 -64, 13 -37, 0 0 S -11 64, 0 102"
+            transform="translate(-1.5, 0)"
+            fill="none"
+            stroke="url(#inactive-groove-core-grad)"
+            stroke-width="9.6"
+            stroke-linecap="butt" />
+    </g>
+  </g>
+</svg>

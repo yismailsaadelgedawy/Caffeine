@@ -32,6 +32,9 @@ TestRunner.Run("tray text: tooltip is truncated to NotifyIcon limit", TrayTextTe
 TestRunner.Run("tray text: short tooltip is not truncated", TrayTextTests.ShortTooltipIsNotTruncated);
 TestRunner.Run("tray text: messages contain no em dash", TrayTextTests.MessagesContainNoEmDash);
 
+TestRunner.Run("tray icons: loads distinct active and inactive icons", TrayIconsTests.LoadsDistinctActiveAndInactiveIcons);
+TestRunner.Run("tray icons: uses the system small icon size", TrayIconsTests.IconsUseTheSystemSmallIconSize);
+
 TestRunner.Run("startup registration: build command quotes the path", StartupRegistrationTests.BuildCommandQuotesTheExecutablePath);
 TestRunner.Run("startup registration: missing value is not enabled", StartupRegistrationTests.MissingValueIsNotEnabled);
 TestRunner.Run("startup registration: enable and disable round-trip in throwaway key", StartupRegistrationTests.EnableAndDisableRoundTripInThrowawayKey);

@@ -5,14 +5,14 @@ A tiny Windows system-tray utility that keeps your PC awake while a chosen execu
 ## How it works
 
 - Checks for the configured executable every 2 seconds.
-- While it is running: calls [`SetThreadExecutionState`](https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate) with `ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED` and shows a green tray icon.
-- When it stops: calls `SetThreadExecutionState(ES_CONTINUOUS)` and shows a red tray icon.
+- While it is running: calls [`SetThreadExecutionState`](https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate) with `ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED` and shows the active coffee-bean logo in the tray.
+- When it stops: calls `SetThreadExecutionState(ES_CONTINUOUS)` and switches the tray icon to the inactive coffee-bean logo.
 - A WinForms timer makes the calls on the UI thread, so the thread execution state is always owned by the same thread.
 - No power-plan changes, no administrator rights, no external services, no third-party packages.
 
 ## Usage
 
-1. Run `Caffeine.exe`. It appears in the notification area (the overflow menu on Windows 11) with a red icon until a target is configured.
+1. Run `Caffeine.exe`. It appears in the notification area (the overflow menu on Windows 11) with the inactive coffee-bean icon until a target is configured.
 2. Right-click the icon:
    - **Status** shows whether Caffeine is active and which executable it is watching. It is not clickable.
    - **Configure target executable...** opens a simple file picker. Caffeine stores the full path and matches running processes by file name.
@@ -20,7 +20,7 @@ A tiny Windows system-tray utility that keeps your PC awake while a chosen execu
    - **Exit** releases the sleep request and closes Caffeine.
 3. Hover the icon to see the same status in the tooltip.
 
-Green icon: Caffeine is actively preventing sleep and display timeout. Red icon: inactive (target not running, no target configured, or a recent Windows API call failed; the tooltip says which). A failed call is retried every 2 seconds.
+Active logo (glowing golden bean): Caffeine is actively preventing sleep and display timeout. Inactive logo (brown bean): inactive (target not running, no target configured, or a recent Windows API call failed; the tooltip says which). A failed call is retried every 2 seconds.
 
 The configuration lives at `%LOCALAPPDATA%\Caffeine\config.json`:
 
@@ -31,6 +31,16 @@ The configuration lives at `%LOCALAPPDATA%\Caffeine\config.json`:
 ```
 
 The folder is created the first time you pick a target. A missing or malformed file is treated as "no target configured" and does not interrupt startup.
+
+## Icons
+
+The source logos are [logo_active.svg](assets/logo_active.svg) and [logo_inactive.svg](assets/logo_inactive.svg). Each has a generated multi-size Windows icon next to it: [logo_active.ico](assets/logo_active.ico) and [logo_inactive.ico](assets/logo_inactive.ico), with 16, 20, 24, 32, 40, 48, 64, 96, 128, and 256 px frames.
+
+The tray ICOs are rendered from the SVGs with a 1.5x center crop so the bean fills the small tray icon frames. The executable uses a separate [app.ico](assets/app.ico), generated from the inactive logo with a tighter 1.75x center crop so the bean fills more of the Explorer icon frame.
+
+The active icon is embedded as the tray icon while a target is running. The inactive icon is embedded for the inactive tray state. `app.ico` is set as the `Caffeine.exe` application icon.
+
+When `Caffeine.exe` is replaced in place while a File Explorer window is open, Windows can keep showing the previously cached icon in that window. Close and reopen the window (or refresh the shell icon cache) to see an updated icon.
 
 ## Build
 
@@ -48,7 +58,7 @@ The test project has no third-party dependencies and runs as a console app:
 dotnet run --project tests/Caffeine.Tests/Caffeine.Tests.csproj -c Release
 ```
 
-Tests cover the activity state machine (including native-call failures, retries, reset, and shutdown), config loading and saving, process detection, tray text, and startup registration (against a throwaway registry key, never the real Run key).
+Tests cover the activity state machine (including native-call failures, retries, reset, and shutdown), config loading and saving, process detection, tray text, icon loading, and startup registration (against a throwaway registry key, never the real Run key).
 
 ## Publish
 

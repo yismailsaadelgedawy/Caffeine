@@ -9,6 +9,7 @@
     <RootNamespace>Caffeine</RootNamespace>
     <AssemblyName>Caffeine</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <Version>1.0.0</Version>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -16,6 +17,8 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Caffeine.Tests" />
+    <EmbeddedResource Include="..\..\assets\logo_active.ico" LogicalName="Caffeine.Assets.logo_active.ico" />
+    <EmbeddedResource Include="..\..\assets\logo_inactive.ico" LogicalName="Caffeine.Assets.logo_inactive.ico" />
   </ItemGroup>
 
 </Project>
