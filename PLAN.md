@@ -109,6 +109,7 @@ tests/Caffeine.Tests/
 - [x] Stage 9: Enlarge the artwork inside the icon frames with a 1.5x center crop for both tray states and the exe icon; regenerate ICOs, republish, and verify live.
 - [x] Stage 10: Give the executable its own larger `app.ico` (inactive logo at a 1.75x center crop) while keeping the tray icons at 1.5x; republish and verify.
 - [x] Stage 11: Diagnose the exe icon still looking small in Explorer Details view; confirm the new frame is correct and refresh the shell icon cache.
+- [x] Stage 12: Add the MIT license, sanitize local-only test notes from the unpushed history, create the public GitHub repository, and publish the v1.0.0 release with the exe and checksum assets.
 
 ## Progress log
 
@@ -220,3 +221,13 @@ tests/Caffeine.Tests/
 - No code or asset changes were needed for this stage. Added a README note that an in-place exe replacement can leave an Explorer window showing the old cached icon until the window is reopened or the icon cache is refreshed.
 - Temporary diagnostic images and scripts were removed. The app, its config, and the startup value remain unchanged and running.
 - Not committed yet (per AGENTS.md).
+
+### Stage 12: Public GitHub repository and v1.0.0 release (2026-12-26)
+
+- Added the MIT `LICENSE` (Copyright 2026 yismailsaadelgedawy) and README Download and License sections (commit `364ac11`).
+- Sanitized machine-specific test notes from `PLAN.md` (local Windows path and the name of the target app used in live checks) before the first push. The unpushed history was rewritten with `git filter-branch`; the original commits remain only in the local, unpushed branch `pre-sanitize-history`. Public `main` history is now `d972180` (Initial commit), `90b0545` (Implement Caffeine tray app for keeping Windows awake), `5aca0b7` (Use SVG coffee-bean logos for tray and exe icons), and `364ac11` (Add MIT license and release download link).
+- Created the public repository https://github.com/yismailsaadelgedawy/Caffeine with description and topics `windows`, `system-tray`, `winforms`, `caffeine`, `keep-awake`, `dotnet`. GitHub reports `private=false`, `visibility=public`, `license=MIT`.
+- Pushed `main` and the annotated tag `v1.0.0`. Created the release "Caffeine v1.0.0" (id 497771132): https://github.com/yismailsaadelgedawy/Caffeine/releases/tag/v1.0.0. It is neither draft nor prerelease.
+- Uploaded release assets `Caffeine.exe` (49,542,486 bytes) and `Caffeine.exe.sha256` (79 bytes). The exe upload used a hash-verified temp copy because the running app locks `publish\Caffeine.exe`.
+- Verified through the unauthenticated GitHub API and downloads: repo is public with MIT license; latest release is `v1.0.0`; downloaded asset SHA-256 is `646580e6a78d3b264f5031582dcebb64e0e81f0f15514dee9a732153a51cc44e`, identical to the local exe and to the asset digest; repository and release HTML URLs return HTTP 200.
+- `publish\Caffeine.exe` stays git-ignored locally; the downloadable exe lives on the release page. The running app was not stopped for this stage. `AGENTS.md` remains untracked and unpublished.
