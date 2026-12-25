@@ -2,6 +2,10 @@
 
 A tiny Windows system-tray utility that keeps your PC awake while a chosen executable is running. When the target is running, Caffeine asks Windows to stay awake and keep the display on. When the target stops, Caffeine releases the request.
 
+## Download
+
+Get the latest Windows x64 build from the [Releases page](https://github.com/yismailsaadelgedawy/Caffeine/releases/latest). Download `Caffeine.exe`; it is self-contained and needs no separate .NET runtime install. A `.sha256` checksum file is attached to each release.
+
 ## How it works
 
 - Checks for the configured executable every 2 seconds.
@@ -74,3 +78,7 @@ This produces a self-contained, single-file Windows x64 executable at `publish\C
 - `SetThreadExecutionState` affects sleep and display timeout for the current session while Caffeine is running. It does not change power plans and does not override explicit sleep requests such as closing the lid when your power settings say to sleep.
 - Only one instance runs at a time. A second launch shows a short message and exits.
 - Caffeine targets .NET 10, which Microsoft supports on Windows 11 and on Windows 10 LTSC/Enterprise editions. See the [.NET 10 supported OS list](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
